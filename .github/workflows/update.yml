@@ -1,0 +1,36 @@
+# Updates bucket/kmila.json when Kmila publishes a release. The work is done by Kmila9s/Kmila's reusable channel-update.yml: it
+# checks the GPG-signed SHA256SUMS of the release, writes the file, installs it on Windows x64 and arm64, and only then commits it here.
+# Triggers: the kmila-release-assets dispatch sent once the release is complete on GitHub, a daily check as a
+# fallback, or by hand (dry run by default).
+name: update
+
+on:
+  repository_dispatch:
+    types: [kmila-release-assets]
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag vX.Y.Z (empty: the latest release)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Render and test only, commit nothing"
+        type: boolean
+        default: true
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    uses: Kmila9s/Kmila/.github/workflows/channel-update.yml@main
+    with:
+      channel: scoop
+      tag: ${{ github.event.client_payload.tag || inputs.tag || '' }}
+      dry_run: ${{ inputs.dry_run == true }}
