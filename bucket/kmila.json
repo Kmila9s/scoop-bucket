@@ -1,17 +1,17 @@
 {
-    "##": "Written by Kmila's release pipeline (Kmila9s/Kmila, ci/channels/render.py) from the GPG-signed SHA256SUMS of release v3.4.0. Do not edit by hand.",
-    "version": "3.4.0",
+    "##": "Written by Kmila's release pipeline (Kmila9s/Kmila, ci/channels/render.py) from the GPG-signed SHA256SUMS of release v3.4.1. Do not edit by hand.",
+    "version": "3.4.1",
     "description": "Kmila from the terminal: simulate, check and synthesize VHDL designs, or open a full-screen terminal UI.",
     "homepage": "https://kmila.com.mx",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Kmila9s/Kmila/releases/download/v3.4.0/kmila-cli-v3.4.0-win-x64.zip",
-            "hash": "40aa9609ca476839b9a71f7d39b08d65f6dfe01ede4a855a4b1e9d000506982a"
+            "url": "https://github.com/Kmila9s/Kmila/releases/download/v3.4.1/kmila-cli-v3.4.1-win-x64.zip",
+            "hash": "2e79944d6dee148e41e1edf7ae1c8088093402af12b57dc90750dfc255c86fb3"
         },
         "arm64": {
-            "url": "https://github.com/Kmila9s/Kmila/releases/download/v3.4.0/kmila-cli-v3.4.0-win-arm64.zip",
-            "hash": "799ddf68d944778d69102225d25b65460a7781ba37ad249e088f12674bbb1a04"
+            "url": "https://github.com/Kmila9s/Kmila/releases/download/v3.4.1/kmila-cli-v3.4.1-win-arm64.zip",
+            "hash": "79ee0de362520249919ee6632e128dba839391893b801f72b681e6a4241e819c"
         }
     },
     "bin": "kmila.exe",
